@@ -29,6 +29,30 @@ tests:
   - package_contents:
       bin:
         - runSofa
+  # runSofa returns 0 even if the scene fails to load: check its output too.
+  - if: unix
+    then:
+      script:
+        - runSofa -g batch -n 5 smoke.scn 2>&1 | tee runsofa.log
+        - grep "5 iterations done" runsofa.log
+        - if grep -E '\[(ERROR|FATAL)\]' runsofa.log; then exit 1; fi
+      files:
+        recipe:
+          - smoke.scn
+  # A Python scene, with the SofaPython3 plugin. On macOS, this needs the build 5
+  # of sofa-python3 25.12 or a later one: the plugin loads libpython itself.
+  - if: unix
+    then:
+      script:
+        - bash test_runsofa.sh
+      files:
+        recipe:
+          - test_runsofa.sh
+          - test_runsofa_scene.py
+      requirements:
+        run:
+          - sofa-python3 ${{ major_minor }}.*
+          - numpy
 
 about:
   homepage: https://github.com/sofa-framework/sofa.git
