@@ -47,14 +47,6 @@ cmake --build build-sofa-app --parallel ${CPU_COUNT}
 # install
 cmake --install build-sofa-app
 
-# For macOS, we have to provide this additionnal script as an hotfix
-# for users who would like to load SofaPython3 plugin in runSofa
-# application.
-# See hotfix-sofa-run-macos.sh for more details.
-if [[ $target_platform == osx* ]] ; then
-    cp "${RECIPE_DIR}/hotfix-sofa-run-macos.sh" "${PREFIX}/bin/runSofa_with_python"
-fi
-
 # runSofa app requires some data ressources, which will
 # be included in this package
 # ----------
