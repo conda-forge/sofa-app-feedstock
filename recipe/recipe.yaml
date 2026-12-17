@@ -33,6 +33,8 @@ tests:
   - if: unix
     then:
       script:
+        # On macOS, SOFA aborts if this folder is missing, as in the HOME of the test environment
+        - mkdir -p "${HOME}/Library/Application Support"
         - runSofa -g batch -n 5 smoke.scn 2>&1 | tee runsofa.log
         - grep "5 iterations done" runsofa.log
         - if grep -E '\[(ERROR|FATAL)\]' runsofa.log; then exit 1; fi
